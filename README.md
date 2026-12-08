@@ -57,7 +57,7 @@ Log: `SoloStone/SoloStone/reports/start.log`.
 
 ## Syncthing
 
-| Folder | PC, under `%LOCALAPPDATA%SoloStone` | Thor, under `SoloStone/SoloStone` |
+| Folder | PC, under `%LOCALAPPDATA%\SoloStone` | Thor, under `SoloStone/SoloStone` |
 |---|---|---|
 | SoloStone - Client (`solostone-client`) | `client`, Send Only | `client`, Receive Only, `.stignore` from `thor/client.stignore` |
 | SoloStone - Saves (`solostone-saves`) | `saves`, Send & Receive, trash can 30 days | `saves`, Send & Receive, `.stignore` from `thor/saves.stignore` |
