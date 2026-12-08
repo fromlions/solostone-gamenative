@@ -1,0 +1,6 @@
+// Thor-specific: patched plugin, own settings (UI mode), own logs.
+/BepInEx/plugins/SoloStone.Plugin.dll
+/BepInEx/config
+/BepInEx/LogOutput.log
+/Logs
+/BepInEx/cache

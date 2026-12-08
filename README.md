@@ -12,10 +12,11 @@ The patch (`patches/gamenative.patch`) changes behaviour under Wine only:
 ## Update
 
 1. Update SoloStone on Windows with its own installer.
-2. Connect the Thor over USB, close the game on it, and run `sh update.sh` from Git Bash.
+2. Wait until Syncthing shows SoloStone - Client up to date on the Thor.
+3. Connect the Thor over USB, close the game on it, and run `sh update.sh` from Git Bash.
 
-The script builds the plugin for the installed release, copies changed client files to
-`/storage/emulated/0/SoloStone/SoloStone`, and installs the plugin, `install.json` and launch grant. Saves are never touched.
+The script builds the plugin for the installed release and installs it with `install.json` and the launch grant
+in `/storage/emulated/0/SoloStone/SoloStone`. Until it runs, the Thor refuses to start the new client.
 When the patch no longer applies to a new release, it stops and names the version.
 
 Requirements on the PC: Git Bash, Python 3, the .NET SDK (`DOTNET`), adb (`ADB`).
@@ -53,3 +54,12 @@ Wi-Fi back on once the game has exited (only if it was on). The Thor has no mobi
 MacroDroid macro `SoloStone`: trigger Shortcut Launched; action Shell Script (Shizuku) `sh /storage/emulated/0/SoloStone/start.sh`.
 Home screen: Widgets â†’ MacroDroid Shortcut â†’ SoloStone. Shizuku must be running; it is started again after a reboot.
 Log: `SoloStone/SoloStone/reports/start.log`.
+
+## Syncthing
+
+| Folder | PC (`%LOCALAPPDATA%\SoloStone\…`) | Thor (`SoloStone/SoloStone/…`) |
+|---|---|---|
+| SoloStone - Client (`solostone-client`) | `client`, Send Only | `client`, Receive Only, `.stignore` from `thor/client.stignore` |
+| SoloStone - Saves (`solostone-saves`) | `saves`, Send & Receive, trash can 30 days | `saves`, Send & Receive, `.stignore` from `thor/saves.stignore` |
+
+The Thor keeps its own plugin, BepInEx config (UI mode, touch controls), cache and logs. Play on one device at a time.
