@@ -44,3 +44,12 @@ The plugin then refuses to start, which is the isolation check working; launch a
 - CPU tuners (ClusterTune) on stock for GameNative; a per-app profile caps the CPU and halves opponent AI speed.
 
 Logs: `SoloStone/SoloStone/reports/Unity.log`.
+
+## Home-screen shortcut
+
+`thor/start.sh`, copied to `/storage/emulated/0/SoloStone/start.sh`, turns Wi-Fi off, starts the game, and turns
+Wi-Fi back on once the game has exited (only if it was on). The Thor has no mobile radio, so Wi-Fi off means offline.
+
+MacroDroid macro `SoloStone`: trigger Shortcut Launched; action Shell Script (Shizuku) `sh /storage/emulated/0/SoloStone/start.sh`.
+Home screen: Widgets → MacroDroid Shortcut → SoloStone. Shizuku must be running; it is started again after a reboot.
+Log: `SoloStone/SoloStone/reports/start.log`.
