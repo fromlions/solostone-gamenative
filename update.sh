@@ -6,7 +6,7 @@ HERE=$(cd "$(dirname "$0")" && pwd -W)
 WIN="${SOLOSTONE_HOME:-$LOCALAPPDATA/SoloStone}"
 DOTNET="${DOTNET:-$LOCALAPPDATA/solostone-build/dotnet/dotnet.exe}"
 ADB="${ADB:-$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe}"
-THOR=/storage/emulated/0/HS/SoloStone
+THOR=/storage/emulated/0/SoloStone/SoloStone
 # Must match -hs-native-ui-run in the GameNative launch arguments.
 RUN_ID=5f0c2a4e-7b1d-4c3e-9a26-1d8e4b7c9f01
 WORK="$HERE/work"
