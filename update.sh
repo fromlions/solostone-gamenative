@@ -1,6 +1,6 @@
 #!/bin/sh
 # Rebuilds the patched plugin for the SoloStone release installed on this PC and installs it on the Thor.
-# Run from Git Bash after updating SoloStone on Windows, with the Thor connected over USB.
+# Run from Git Bash after updating SoloStone on Windows and once Syncthing has delivered the client to the Thor.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd -W)
 WIN="${SOLOSTONE_HOME:-$LOCALAPPDATA/SoloStone}"
@@ -39,8 +39,6 @@ DLL="$WORK/out/bin/OfflineProbe/debug/SoloStone.Plugin.dll"
 HASH=$(python3 "$HERE/tools/thor_install.py" "$WIN/install.json" "$DLL" "$WORK/thor" "$RUN_ID")
 
 "$ADB" get-state >/dev/null 2>&1 || { echo "Thor not connected over adb"; exit 1; }
-echo "Copying the client to the Thor (only changed files)"
-"$ADB" push --sync "$WIN/client/." "$THOR/client/" | tail -1
 "$ADB" push "$DLL" "$THOR/client/BepInEx/plugins/SoloStone.Plugin.dll" >/dev/null
 "$ADB" push "$WORK/thor/install.json" "$THOR/install.json" >/dev/null
 "$ADB" push "$WORK/thor/reports/launch-grant.txt" "$THOR/reports/launch-grant.txt" >/dev/null
