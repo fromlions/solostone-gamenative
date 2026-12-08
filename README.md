@@ -52,7 +52,7 @@ Logs: `SoloStone/SoloStone/reports/Unity.log`.
 Wi-Fi back on once the game has exited (only if it was on). The Thor has no mobile radio, so Wi-Fi off means offline.
 
 MacroDroid macro `SoloStone`: trigger Shortcut Launched; action Shell Script (Shizuku) `sh /storage/emulated/0/SoloStone/start.sh`.
-Home screen: Widgets → MacroDroid Shortcut → SoloStone. Shizuku must be running; it is started again after a reboot.
+Home screen: Widgets → MacroDroid Shortcut → SoloStone. Shizuku must be running; after a reboot, start it in the Shizuku app (wireless debugging, Wi-Fi on). Its start-on-boot needs root.
 Log: `SoloStone/SoloStone/reports/start.log`.
 
 ## Syncthing
