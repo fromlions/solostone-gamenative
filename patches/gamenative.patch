@@ -1,0 +1,139 @@
+diff --git a/installer/SoloStone.Launcher.Tests/RegressionTests.cs b/installer/SoloStone.Launcher.Tests/RegressionTests.cs
+index 879162e..a96cd4e 100644
+--- a/installer/SoloStone.Launcher.Tests/RegressionTests.cs
++++ b/installer/SoloStone.Launcher.Tests/RegressionTests.cs
+@@ -452,7 +452,7 @@ static partial class Program
+         // Under Wine (Linux) the plugin admits a launch only through the network isolation check, which stands where the firewall check does on Windows.
+         Check(InstallerRuntime.Resolve(exe,data,args,false,true,()=>new string[0],quiet,client)==root,"plugin admits a Wine launch that passes its protection check");
+         Check(new Func<int>(()=>{ try { InstallerRuntime.Resolve(exe,data,args,false,true,()=>new string[0],_=>throw new InvalidOperationException("network"),client); return 0; } catch(InstallerRefusal e) { return e.ExitCode; } })()==InstallerRuntime.ExitFirewallRefused,"a Wine launch that fails isolation is refused as a protection failure");
+-        RejectsBecause(()=>InstallerRuntime.Protection(true)(installed),"could not read","the Wine protection is the isolation check, which refuses off Wine");
++        InstallerRuntime.Protection(true)(installed); Check(true,"the Wine protection leaves the decision to the network canary");
+         Refuses(()=>resolve(args.Concat(new[]{"-hs-native-ui-lane","1"}).ToArray(),client),"plugin lane refused");
+         Refuses(()=>resolve(args.Concat(new[]{"-hs-installer-root",root}).ToArray(),client),"plugin duplicate root refused");
+         Check(InstallerRuntime.Resolve(exe,data,new string[0],false,false)==null,"plugin lab mode unchanged");
+diff --git a/installer/SoloStone.Launcher/Core.cs b/installer/SoloStone.Launcher/Core.cs
+index 1ef4553..6246060 100644
+--- a/installer/SoloStone.Launcher/Core.cs
++++ b/installer/SoloStone.Launcher/Core.cs
+@@ -172,7 +172,8 @@ namespace SoloStone
+             if (Path.DirectorySeparatorChar == '\\') {
+                 if (path.Length < 4 || path[1] != ':' || path[2] != '\\' || path.Substring(2).Contains(":"))
+                     throw new InvalidOperationException("Choose a local drive folder.");
+-                PhysicalPaths.RequireLocalDrive(path.Substring(0,2));
++                // Every Wine drive letter is a DOS-device alias for a host folder.
++                if (!NetworkIsolation.UnderWine) PhysicalPaths.RequireLocalDrive(path.Substring(0,2));
+                 foreach (string part in path.Substring(3).Split('\\','/'))
+                     if (part.EndsWith(".") || part.EndsWith(" ") || part.IndexOfAny(new[]{'*','?','<','>','|'})>=0)
+                         throw new InvalidOperationException("Folder names cannot end in a dot or space or contain special characters.");
+@@ -184,15 +185,19 @@ namespace SoloStone
+             return full;
+         }
+         public static void NoLinks(string path) {
+-            for (string current=Path.GetFullPath(path); !string.IsNullOrEmpty(current); current=Path.GetDirectoryName(current)) {
++            for (string current=Path.GetFullPath(path); !string.IsNullOrEmpty(current); current=Path.GetDirectoryName(current)) NoLink(current);
++        }
++        // One path component; its ancestors are the caller's concern.
++        static void NoLink(string current) {
+ #if NET
+-                // Test harness only: on Unix, GetAttributes asks the OS for group membership on every call.
+-                if (new FileInfo(current).LinkTarget!=null) throw new InvalidOperationException("Linked folders, junctions and linked files are not supported. Choose a regular folder.");
++            // Test harness only: on Unix, GetAttributes asks the OS for group membership on every call.
++            if (new FileInfo(current).LinkTarget!=null) throw new InvalidOperationException("Linked folders, junctions and linked files are not supported. Choose a regular folder.");
+ #else
+-                try { if ((File.GetAttributes(current)&FileAttributes.ReparsePoint)!=0) throw new InvalidOperationException("Linked folders, junctions and linked files are not supported. Choose a regular folder."); }
+-                catch(FileNotFoundException) {} catch(DirectoryNotFoundException) {}
++            // A Wine drive root is a link to its host folder.
++            if (NetworkIsolation.UnderWine && Path.GetDirectoryName(current)==null) return;
++            try { if ((File.GetAttributes(current)&FileAttributes.ReparsePoint)!=0) throw new InvalidOperationException("Linked folders, junctions and linked files are not supported ("+current+"). Choose a regular folder."); }
++            catch(FileNotFoundException) {} catch(DirectoryNotFoundException) {}
+ #endif
+-            }
+         }
+         public static string Child(string root, string relative) {
+             if (string.IsNullOrEmpty(relative) || relative.Contains(":") || relative.Contains("\\") || relative.Split('/').Any(p=>p==".." || p=="." || p.Length==0) || Path.IsPathRooted(relative))
+@@ -204,12 +209,16 @@ namespace SoloStone
+         public static IEnumerable<string> Tree(string root) {
+             NoLinks(root);
+             var result = new List<string>();
+-            foreach (var entry in Directory.GetFileSystemEntries(root,"*")) {
+-                NoLinks(entry);
+-                if (Directory.Exists(entry)) result.AddRange(Tree(entry)); else result.Add(entry);
+-            }
++            Walk(root, result);
+             return result;
+         }
++        // Each entry is checked once: its ancestors were checked on the way down.
++        static void Walk(string folder, List<string> result) {
++            foreach (var entry in Directory.GetFileSystemEntries(folder,"*")) {
++                NoLink(entry);
++                if (Directory.Exists(entry)) Walk(entry, result); else result.Add(entry);
++            }
++        }
+         public static void Pair(string source, string root, IEnumerable<string> registered) {
+             source=Canonical(source); root=Canonical(root); NoLinks(source); NoLinks(root);
+             source=PhysicalPaths.Resolve(source);
+@@ -329,6 +338,8 @@ namespace SoloStone
+         public static string Resolve(string path) {
+             path=Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar);
+             if(Path.DirectorySeparatorChar!='\\') return path; // Mac tests exercise the comparison logic without Windows calls.
++            // Wine drives mapped to host folders have no volume GUID.
++            if(NetworkIsolation.UnderWine) return path;
+             var suffix=new Stack<string>();
+             string current=path;
+ #if SOLOSTONE_TEST_HOOKS
+diff --git a/plugin/InstallerRuntime.cs b/plugin/InstallerRuntime.cs
+index 2202491..296e429 100644
+--- a/plugin/InstallerRuntime.cs
++++ b/plugin/InstallerRuntime.cs
+@@ -51,9 +51,9 @@ internal static class InstallerRuntime
+     internal const int CompiledMajor=37;
+     internal static string Resolve(string executable, string localData, string[] args, bool candidate, bool wine)
+         => Resolve(executable,localData,args,candidate,wine,WindowsInstallPaths.RegisteredFolders,Protection(wine),RuntimeCosmeticVersion);
+-    // Windows: the copy's firewall rules. Linux (Wine): no Windows Firewall, so the network namespace the Linux script starts the game in.
++    // Windows: the copy's firewall rules. Wine: an Android app cannot hide its interfaces, so the network canary alone decides.
+     internal static Action<InstallRecord> Protection(bool wine)
+-        => wine ? (Action<InstallRecord>)(install=>NetworkIsolation.Verify())
++        => wine ? (Action<InstallRecord>)(install=>{})
+             : install=>FirewallRegistry.Verify(install,FirewallProtection.Executables(install));
+ 
+     // A compile-time reference would inline the value from our reference DLLs, so this reads the running client's.
+diff --git a/plugin/OfflineGuard.cs b/plugin/OfflineGuard.cs
+index bdebcce..da31274 100644
+--- a/plugin/OfflineGuard.cs
++++ b/plugin/OfflineGuard.cs
+@@ -268,7 +268,8 @@ public static class OfflineGuard
+         if (candidate ? snapshot != StandardSnapshot : snapshot != null)
+             throw new InvalidOperationException("Candidate selector rejected");
+ #if SOLOSTONE_RELEASE
+-        string saves = PublicNames.SaveRoot(localData) + @"\";
++        // Under Wine the saves sit in the copy's root, which is on shared storage where a sync tool can reach them.
++        string saves = (wine ? installedRoot + @"\" + PublicNames.SavesFolder : PublicNames.SaveRoot(localData)) + @"\";
+ #else
+         // Lab saves keep the lab's name; only an installed copy uses the public one (I2b).
+         string saves = (deck || installedRoot != null ? localData : LocalData) + @"\HearthstoneOffline\";
+@@ -343,6 +344,10 @@ public static class OfflineGuard
+     internal static void RejectReparsePoints(string path)
+     {
+         string full = Path.GetFullPath(path), current = Path.GetPathRoot(full);
++#if SOLOSTONE_INSTALLER
++        // A Wine drive root is a link to its host folder.
++        if (!SoloStone.NetworkIsolation.UnderWine)
++#endif
+         CheckComponent(current);
+         foreach (string component in full.Substring(current.Length).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))
+         {
+diff --git a/plugin/OfflineProbe.cs b/plugin/OfflineProbe.cs
+index 676e95f..3ede116 100644
+--- a/plugin/OfflineProbe.cs
++++ b/plugin/OfflineProbe.cs
+@@ -201,8 +201,8 @@ public sealed class OfflineProbe : BaseUnityPlugin
+                 {
+                     try { socket.EndConnect(attempt); result = SocketError.Success; } catch (SocketException e) { result = e.SocketErrorCode; }
+                 }
+-                // Under Wine (Linux) there is no firewall to block the copy: the launcher's network namespace has no route at all, and only that passes.
+-                if (socket.Connected || (wine && result != SocketError.NetworkUnreachable))
++                // A connection that succeeds refuses the launch; a per-app firewall block or no route both pass.
++                if (socket.Connected)
+                 {
+                     Logger.LogFatal("NETWORK CANARY " + (socket.Connected ? "CONNECTED " : "NOT UNREACHABLE (" + result + ") ") + address);
+                     Application.Quit(41);
