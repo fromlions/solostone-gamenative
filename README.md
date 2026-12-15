@@ -112,7 +112,7 @@ The Thor keeps its own plugin, BepInEx config (UI mode, touch controls), cache a
 GNU AGPL version 3 or later ([LICENSE](LICENSE)). The patch modifies files from [SoloStone](https://github.com/KeyStarr/SoloStone),
 Copyright (C) 2026 SoloStone contributors, and keeps SoloStone's
 [additional permission](https://github.com/KeyStarr/SoloStone/blob/v0.7.0/LICENSE-ADDITIONAL-PERMISSION.md) for those files.
-The icon and the screenshots in `assets` show other people's work (SoloStone, GameNative, NetGuard, Hearthstone) and are
-not covered by this licence grant.
+The screenshots in `assets` show other people's work (SoloStone, GameNative, NetGuard, Hearthstone) and are not covered
+by this licence grant.
 
 Unofficial; not affiliated with SoloStone, GameNative, AYN or Blizzard Entertainment.
