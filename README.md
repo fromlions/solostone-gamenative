@@ -60,7 +60,7 @@ needs no root, blocks GameNative alone, so Wi-Fi and Syncthing keep working whil
 - The block covers every game in GameNative. Tap the Wi-Fi icon again when GameNative needs the internet, and block it again before playing SoloStone.
 - If the block is off, SoloStone quits during startup with `NETWORK CANARY CONNECTED` in `client/BepInEx/LogOutput.log`.
 - Android allows one VPN at a time, so NetGuard cannot run together with Tailscale, Surfshark and the like. If you need
-  one of those, use [Wi-Fi off](#alternative-wi-fi-off) instead.
+  one of those, turn Wi-Fi off by hand before starting SoloStone instead. The Thor has no mobile radio, so that takes it offline.
 
 ## Settings
 
@@ -96,17 +96,6 @@ profile that caps the CPU halves the speed of the opponent's AI.
 Start SoloStone from GameNative. If the buttons go to the bottom screen, tap the top screen.
 
 Logs: `SoloStone/SoloStone/reports/Unity.log`.
-
-## Alternative: Wi-Fi off
-
-Without NetGuard, `thor/start.sh` can take the whole Thor offline while you play. Copied to
-`/storage/emulated/0/SoloStone/start.sh`, it turns Wi-Fi off, starts the game, and turns Wi-Fi back on once the game has
-exited (only if it was on). It reads the game's ID from the `.gamenative` file that GameNative writes in the custom
-game's folder. The Thor has no mobile radio, so Wi-Fi off means offline.
-
-MacroDroid macro `SoloStone`: trigger Shortcut Launched; action Shell Script (Shizuku) `sh /storage/emulated/0/SoloStone/start.sh`.
-Home screen: Widgets → MacroDroid Shortcut → SoloStone. Shizuku must be running; after a reboot, start it in the Shizuku app (wireless debugging, Wi-Fi on). Its start-on-boot needs root.
-Log: `SoloStone/SoloStone/reports/start.log`.
 
 ## Syncthing
 
