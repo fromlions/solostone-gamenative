@@ -40,6 +40,9 @@ Environment variable: `WINEDLLOVERRIDES=winhttp=n,b`
 
 Graphics: DX wrapper DXVK, driver Turnip.
 
+Icon: copy [`assets/solostone.png`](assets/solostone.png) to `/storage/emulated/0/SoloStone` twice, as `steamgriddb_logo.png` (the icon)
+and as `cover.png` (the cover).
+
 The first launch of a new container downloads Wine components, so it needs a network connection.
 The plugin then refuses to start, which is the isolation check working. Block GameNative's network access (next section)
 and launch again.
@@ -112,7 +115,7 @@ The Thor keeps its own plugin, BepInEx config (UI mode, touch controls), cache a
 GNU AGPL version 3 or later ([LICENSE](LICENSE)). The patch modifies files from [SoloStone](https://github.com/KeyStarr/SoloStone),
 Copyright (C) 2026 SoloStone contributors, and keeps SoloStone's
 [additional permission](https://github.com/KeyStarr/SoloStone/blob/v0.7.0/LICENSE-ADDITIONAL-PERMISSION.md) for those files.
-The screenshots in `assets` show other people's work (SoloStone, GameNative, NetGuard, Hearthstone) and are not covered
-by this licence grant.
+The SoloStone icon and the screenshots in `assets` show other people's work (SoloStone, GameNative, NetGuard, Hearthstone)
+and are not covered by this licence grant.
 
 Unofficial; not affiliated with SoloStone, GameNative, AYN or Blizzard Entertainment.
