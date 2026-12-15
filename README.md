@@ -82,11 +82,15 @@ needs no root, blocks GameNative alone, so Wi-Fi and Syncthing keep working whil
 3. Find GameNative in its list and tap the Wi-Fi icon so that it is crossed out. Do the same for the mobile data icon. Leave other apps as they are.
 4. Turn on the switch at the top left and accept the VPN request. NetGuard filters on the device; it does not use a VPN server.
 5. Let it turn off battery optimization for itself, so that Android does not stop it.
+6. Lock NetGuard and Syncthing in the recent apps screen: drag each app's card down until the padlock above it closes.
+   Tapping the padlock does not work. On the Thor, swiping an unlocked app away or using Clear all stops it completely,
+   including its background work: the block disappears, or saves stop syncing. Locked apps keep running.
 
 <img src="assets/netguard.png" width="700" alt="NetGuard with GameNative blocked">
 
 - The block covers every game in GameNative. Tap the Wi-Fi icon again when GameNative needs the internet, and block it again before playing SoloStone.
-- If the block is off, SoloStone quits during startup with `NETWORK CANARY CONNECTED` in `LogOutput.log`.
+- If the block is off, SoloStone quits during startup with `NETWORK CANARY CONNECTED` in `LogOutput.log`. Open NetGuard, check that
+  it is on and GameNative is blocked, and start the game again. SoloStone may then ask you to choose your save.
 - Android allows one VPN at a time, so NetGuard cannot run together with Tailscale, Surfshark and the like. If you need
   one of those, turn Wi-Fi off by hand before starting SoloStone instead. The Thor has no mobile radio, so that takes it offline.
 
@@ -121,7 +125,7 @@ profile that caps the CPU halves the speed of the opponent's AI.
 
 ## Playing
 
-Start SoloStone from GameNative. If the buttons go to the bottom screen, tap the top screen.
+Start SoloStone from GameNative. If GameNative reports that it has no connection to Steam, choose Continue Offline. If the buttons go to the bottom screen, tap the top screen.
 
 Logs, in `/storage/emulated/0/SoloStone/SoloStone`: `reports/Unity.log` and `client/BepInEx/LogOutput.log`.
 
