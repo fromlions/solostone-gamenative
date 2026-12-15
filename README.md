@@ -41,23 +41,68 @@ Environment variable: `WINEDLLOVERRIDES=winhttp=n,b`
 Graphics: DX wrapper DXVK, driver Turnip.
 
 The first launch of a new container downloads Wine components, so it needs a network connection.
-The plugin then refuses to start, which is the isolation check working; launch again offline.
+The plugin then refuses to start, which is the isolation check working. Block GameNative's network access (next section)
+and launch again.
+
+## Keeping the game offline
+
+SoloStone only starts when it cannot reach the network. [NetGuard](https://github.com/M66B/NetGuard), a firewall that
+needs no root, blocks GameNative alone, so Wi-Fi and Syncthing keep working while you play.
+
+1. Finish everything in GameNative that needs the internet first: signing in, downloads, the first launch above.
+2. Install NetGuard from its [GitHub releases](https://github.com/M66B/NetGuard/releases) (for example with Obtainium) or Google Play.
+3. Find GameNative in its list and tap the Wi-Fi icon so that it is crossed out. Do the same for the mobile data icon. Leave other apps as they are.
+4. Turn on the switch at the top left and accept the VPN request. NetGuard filters on the device; it does not use a VPN server.
+5. Let it turn off battery optimization for itself, so that Android does not stop it.
+
+<img src="assets/netguard.png" width="700" alt="NetGuard with GameNative blocked">
+
+- The block covers every game in GameNative. Tap the Wi-Fi icon again when GameNative needs the internet, and block it again before playing SoloStone.
+- If the block is off, SoloStone quits during startup with `NETWORK CANARY CONNECTED` in `client/BepInEx/LogOutput.log`.
+- Android allows one VPN at a time, so NetGuard cannot run together with Tailscale, Surfshark and the like. If you need
+  one of those, use [Wi-Fi off](#alternative-wi-fi-off) instead.
+
+## Settings
+
+Set these once, after the first successful start.
+
+**GameNative**, Quick Menu (Back, or hold Start):
+
+- **Touchscreen Mode on. Required: without it, touch does not work in the game.**
+- Touch Gesture Settings → Hold mouse button while touching on.
+- Performance HUD → FPS limiter on, Target FPS 30.
+
+<img src="assets/fps-limiter.png" width="450" alt="GameNative FPS limiter at 30 FPS">
+
+**Hearthstone**, gear icon → Options:
+
+- Quality: Low.
+- Frame Rate: Low.
+
+<img src="assets/options.jpg" width="500" alt="Hearthstone options with Quality and Frame Rate on Low">
+
+**SoloStone**, Options → SoloStone Options:
+
+- UI Mode: Phone.
+- Touch Controls on.
+
+<img src="assets/solostone-options.jpg" width="500" alt="SoloStone options with UI Mode Phone and Touch Controls on">
+
+**Thor**: do not underclock the CPU for GameNative with ClusterTune or a similar tuner; leave it on stock. A per-app
+profile that caps the CPU halves the speed of the opponent's AI.
 
 ## Playing
 
-- Quick Menu (Back, or hold Start) → Touchscreen Mode on.
-- Touch Gesture Settings → Hold mouse button while touching on.
-- SoloStone Options → UI mode Phone, Touch Controls on.
-- Buttons going to the bottom screen: tap the top screen.
-- CPU tuners (ClusterTune) on stock for GameNative; a per-app profile caps the CPU and halves opponent AI speed.
+Start SoloStone from GameNative. If the buttons go to the bottom screen, tap the top screen.
 
 Logs: `SoloStone/SoloStone/reports/Unity.log`.
 
-## Home-screen shortcut
+## Alternative: Wi-Fi off
 
-`thor/start.sh`, copied to `/storage/emulated/0/SoloStone/start.sh`, turns Wi-Fi off, starts the game, and turns
-Wi-Fi back on once the game has exited (only if it was on). It reads the game's ID from the `.gamenative` file that
-GameNative writes in the custom game's folder. The Thor has no mobile radio, so Wi-Fi off means offline.
+Without NetGuard, `thor/start.sh` can take the whole Thor offline while you play. Copied to
+`/storage/emulated/0/SoloStone/start.sh`, it turns Wi-Fi off, starts the game, and turns Wi-Fi back on once the game has
+exited (only if it was on). It reads the game's ID from the `.gamenative` file that GameNative writes in the custom
+game's folder. The Thor has no mobile radio, so Wi-Fi off means offline.
 
 MacroDroid macro `SoloStone`: trigger Shortcut Launched; action Shell Script (Shizuku) `sh /storage/emulated/0/SoloStone/start.sh`.
 Home screen: Widgets → MacroDroid Shortcut → SoloStone. Shizuku must be running; after a reboot, start it in the Shizuku app (wireless debugging, Wi-Fi on). Its start-on-boot needs root.
@@ -77,6 +122,7 @@ The Thor keeps its own plugin, BepInEx config (UI mode, touch controls), cache a
 GNU AGPL version 3 or later ([LICENSE](LICENSE)). The patch modifies files from [SoloStone](https://github.com/KeyStarr/SoloStone),
 Copyright (C) 2026 SoloStone contributors, and keeps SoloStone's
 [additional permission](https://github.com/KeyStarr/SoloStone/blob/v0.7.0/LICENSE-ADDITIONAL-PERMISSION.md) for those files.
-The icon in `assets` is SoloStone's and is not covered by this licence grant.
+The icon and the screenshots in `assets` show other people's work (SoloStone, GameNative, NetGuard, Hearthstone) and are
+not covered by this licence grant.
 
 Unofficial; not affiliated with SoloStone, GameNative, AYN or Blizzard Entertainment.
