@@ -9,15 +9,22 @@ The patch (`patches/gamenative.patch`) changes behaviour under Wine only:
 - Wine drive letters are accepted as local drives, and a drive root is not treated as a link.
 - The link check visits each folder once (also faster on Windows).
 
+## Supported version
+
+`TESTED` in `update.sh` names the last SoloStone release confirmed to run on a Thor with this patch. A newer release may
+not work: the patch can fail to apply, or apply and still break. `update.sh` warns when the installed release is a
+different one. Back up your saves first; a newer release can upgrade them to a format the older one cannot open.
+
 ## Update
 
-1. Update SoloStone on Windows with its own installer.
-2. Wait until Syncthing shows SoloStone - Client up to date on the Thor.
-3. Connect the Thor over USB, close the game on it, and run `sh update.sh` from Git Bash.
+1. Close the game on the Thor and wait until Syncthing shows SoloStone - Saves up to date on both devices.
+2. Update SoloStone on Windows with its own launcher. Windows Firewall and AppContainer both work; the choice does not affect the Thor.
+3. Wait until Syncthing shows SoloStone - Client up to date on the Thor.
+4. Connect the Thor over USB, close the game on it, and run `sh update.sh` from Git Bash.
 
 The script builds the plugin for the installed release and installs it with `install.json` and the launch grant
 in `/storage/emulated/0/SoloStone/SoloStone`. Until it runs, the Thor refuses to start the new client.
-When the patch no longer applies to a new release, it stops and names the version.
+When the patch does not apply to a new release, it stops before changing anything on the Thor.
 
 Requirements on the PC: Git Bash, Python 3, the .NET SDK (`DOTNET`), adb (`ADB`).
 
@@ -49,7 +56,8 @@ Logs: `SoloStone/SoloStone/reports/Unity.log`.
 ## Home-screen shortcut
 
 `thor/start.sh`, copied to `/storage/emulated/0/SoloStone/start.sh`, turns Wi-Fi off, starts the game, and turns
-Wi-Fi back on once the game has exited (only if it was on). The Thor has no mobile radio, so Wi-Fi off means offline.
+Wi-Fi back on once the game has exited (only if it was on). It reads the game's ID from the `.gamenative` file that
+GameNative writes in the custom game's folder. The Thor has no mobile radio, so Wi-Fi off means offline.
 
 MacroDroid macro `SoloStone`: trigger Shortcut Launched; action Shell Script (Shizuku) `sh /storage/emulated/0/SoloStone/start.sh`.
 Home screen: Widgets → MacroDroid Shortcut → SoloStone. Shizuku must be running; after a reboot, start it in the Shizuku app (wireless debugging, Wi-Fi on). Its start-on-boot needs root.
