@@ -9,28 +9,41 @@ The patch (`patches/gamenative.patch`) changes behaviour under Wine only:
 - Wine drive letters are accepted as local drives, and a drive root is not treated as a link.
 - The link check visits each folder once (also faster on Windows).
 
-## Supported version
+Tested with SoloStone 0.7.0 (Hearthstone client 37.2.0). A newer release may not work: the patch can fail to apply, or
+apply and still break. `update.sh` warns when the installed release is not the tested one (`TESTED` in the script).
 
-`TESTED` in `update.sh` names the last SoloStone release confirmed to run on a Thor with this patch. A newer release may
-not work: the patch can fail to apply, or apply and still break. `update.sh` warns when the installed release is a
-different one. Back up your saves first; a newer release can upgrade them to a format the older one cannot open.
+## Requirements
 
-## Update
+- AYN Thor with [GameNative](https://github.com/utkarshdalal/GameNative), a Syncthing app and USB debugging on.
+- Windows PC with [SoloStone](https://github.com/KeyStarr/SoloStone) installed in its default folder and working. SoloStone needs your own Hearthstone installation.
+- On the PC: [Syncthing](https://syncthing.net), Git Bash, Python 3 (as `python3`), adb, and the .NET SDK version that SoloStone pins
+  in `global.json` (10.0.402 for 0.7.0; no other version works).
 
-1. Close the game on the Thor and wait until Syncthing shows SoloStone - Saves up to date on both devices.
-2. Update SoloStone on Windows with its own launcher. Windows Firewall and AppContainer both work; the choice does not affect the Thor.
-3. Wait until Syncthing shows SoloStone - Client up to date on the Thor.
-4. Connect the Thor over USB, close the game on it, and run `sh update.sh` from Git Bash.
+`update.sh` looks for `dotnet.exe` in `%LOCALAPPDATA%\solostone-build\dotnet` and for `adb.exe` in `%LOCALAPPDATA%\Android\Sdk\platform-tools`.
+If yours are elsewhere, set `DOTNET` and `ADB` to their full paths.
 
-The script builds the plugin for the installed release and installs it with `install.json` and the launch grant
-in `/storage/emulated/0/SoloStone/SoloStone`. Until it runs, the Thor refuses to start the new client.
-When the patch does not apply to a new release, it stops before changing anything on the Thor.
+## Install
 
-Requirements on the PC: Git Bash, Python 3, the .NET SDK (`DOTNET`), adb (`ADB`).
+1. Install SoloStone on the PC and start it once.
+2. Set up [Syncthing](#syncthing) and wait until both folders are up to date on the Thor.
+3. Clone this repository on the PC, connect the Thor over USB, allow USB debugging, and run `sh update.sh` from Git Bash.
+4. Add the game in [GameNative](#gamenative) and launch it once with Wi-Fi on.
+5. Block GameNative's network access: [Keeping the game offline](#keeping-the-game-offline).
+6. Launch again and apply the [settings](#settings).
+
+## Syncthing
+
+| Folder | PC, in `%LOCALAPPDATA%\SoloStone` | Thor, in `/storage/emulated/0/SoloStone/SoloStone` |
+|---|---|---|
+| SoloStone - Client (`solostone-client`) | `client`, Send Only | `client`, Receive Only, ignore patterns from `thor/client.stignore` |
+| SoloStone - Saves (`solostone-saves`) | `saves`, Send & Receive, trash can 30 days | `saves`, Send & Receive, ignore patterns from `thor/saves.stignore` |
+
+Set the ignore patterns on the Thor before the first sync. They keep the Thor's own plugin, BepInEx config (UI mode, touch
+controls), cache and logs. Play on one device at a time, and let the saves sync before switching.
 
 ## GameNative
 
-Custom game, folder `/storage/emulated/0/SoloStone` (mapped to `A:`), executable `A:\SoloStone\client\Hearthstone.exe`.
+Add a custom game: folder `/storage/emulated/0/SoloStone` (mapped to `A:`), executable `A:\SoloStone\client\Hearthstone.exe`.
 
 Launch arguments:
 
@@ -45,7 +58,7 @@ and as `cover.png` (the cover).
 
 The first launch of a new container downloads Wine components, so it needs a network connection.
 The plugin then refuses to start, which is the isolation check working. Block GameNative's network access (next section)
-and launch again.
+before launching again.
 
 ## Keeping the game offline
 
@@ -62,7 +75,7 @@ needs no root, blocks GameNative alone, so Wi-Fi and Syncthing keep working whil
 <img src="assets/netguard.png" width="700" alt="NetGuard with GameNative blocked">
 
 - The block covers every game in GameNative. Tap the Wi-Fi icon again when GameNative needs the internet, and block it again before playing SoloStone.
-- If the block is off, SoloStone quits during startup with `NETWORK CANARY CONNECTED` in `client/BepInEx/LogOutput.log`.
+- If the block is off, SoloStone quits during startup with `NETWORK CANARY CONNECTED` in `LogOutput.log`.
 - Android allows one VPN at a time, so NetGuard cannot run together with Tailscale, Surfshark and the like. If you need
   one of those, turn Wi-Fi off by hand before starting SoloStone instead. The Thor has no mobile radio, so that takes it offline.
 
@@ -99,16 +112,19 @@ profile that caps the CPU halves the speed of the opponent's AI.
 
 Start SoloStone from GameNative. If the buttons go to the bottom screen, tap the top screen.
 
-Logs: `SoloStone/SoloStone/reports/Unity.log`.
+Logs, in `/storage/emulated/0/SoloStone/SoloStone`: `reports/Unity.log` and `client/BepInEx/LogOutput.log`.
 
-## Syncthing
+## Update
 
-| Folder | PC, under `%LOCALAPPDATA%\SoloStone` | Thor, under `SoloStone/SoloStone` |
-|---|---|---|
-| SoloStone - Client (`solostone-client`) | `client`, Send Only | `client`, Receive Only, `.stignore` from `thor/client.stignore` |
-| SoloStone - Saves (`solostone-saves`) | `saves`, Send & Receive, trash can 30 days | `saves`, Send & Receive, `.stignore` from `thor/saves.stignore` |
+1. Close the game on the Thor and wait until Syncthing shows SoloStone - Saves up to date on both devices.
+2. Back up your saves. A newer release can upgrade them to a format the older one cannot open.
+3. Update SoloStone on Windows with its own launcher. Windows Firewall and AppContainer both work; the choice does not affect the Thor.
+4. Wait until Syncthing shows SoloStone - Client up to date on the Thor.
+5. Update this repository (`git pull`), connect the Thor over USB, and run `sh update.sh` from Git Bash.
 
-The Thor keeps its own plugin, BepInEx config (UI mode, touch controls), cache and logs. Play on one device at a time.
+The script builds the plugin for the installed release and installs it on the Thor with `install.json` and the launch
+grant. Until it runs, the Thor refuses to start the new client. When the patch does not apply to a new release, it stops
+before changing anything on the Thor.
 
 ## Licence
 
