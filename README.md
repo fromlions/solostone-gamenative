@@ -14,22 +14,33 @@ apply and still break. `update.sh` warns when the installed release is not the t
 
 ## Requirements
 
-- AYN Thor with [GameNative](https://github.com/utkarshdalal/GameNative), a Syncthing app and USB debugging on.
-- Windows PC with [SoloStone](https://github.com/KeyStarr/SoloStone) installed in its default folder and working. SoloStone needs your own Hearthstone installation.
-- On the PC: [Syncthing](https://syncthing.net), Git Bash, Python 3 (as `python3`), adb, and the .NET SDK version that SoloStone pins
-  in `global.json` (10.0.402 for 0.7.0; no other version works).
+**PC: Windows only.** SoloStone also exists for Linux and macOS, but this setup does not support those.
+
+- [SoloStone](https://github.com/KeyStarr/SoloStone), installed in its default folder and working. It needs your own Hearthstone installation.
+- [Syncthing](https://syncthing.net), running.
+- Git Bash, Python 3 (as `python3`), adb, and the .NET SDK version that SoloStone pins in `global.json`
+  (10.0.402 for 0.7.0; no other version works).
+
+**AYN Thor**
+
+- [GameNative](https://github.com/utkarshdalal/GameNative).
+- A Syncthing app, such as Syncthing-Fork, running and connected to the PC.
+- USB debugging on (in Android's developer options).
 
 `update.sh` looks for `dotnet.exe` in `%LOCALAPPDATA%\solostone-build\dotnet` and for `adb.exe` in `%LOCALAPPDATA%\Android\Sdk\platform-tools`.
 If yours are elsewhere, set `DOTNET` and `ADB` to their full paths.
 
 ## Install
 
-1. Install SoloStone on the PC and start it once.
-2. Set up [Syncthing](#syncthing) and wait until both folders are up to date on the Thor.
-3. Clone this repository on the PC, connect the Thor over USB, allow USB debugging, and run `sh update.sh` from Git Bash.
-4. Add the game in [GameNative](#gamenative) and launch it once with Wi-Fi on.
-5. Block GameNative's network access: [Keeping the game offline](#keeping-the-game-offline).
-6. Launch again and apply the [settings](#settings).
+This starts from a working SoloStone on the PC and no SoloStone folder on the Thor.
+
+1. Start SoloStone on the PC once, so that it has a save, and close it.
+2. On the Thor, create the folders `client` and `saves` in `/storage/emulated/0/SoloStone/SoloStone`.
+3. Share both folders from the PC with [Syncthing](#syncthing) and wait until they are up to date on the Thor. The client is about 13 GB.
+4. Clone this repository on the PC, connect the Thor over USB, allow USB debugging, and run `sh update.sh` from Git Bash.
+5. Add the game in [GameNative](#gamenative) and launch it once with Wi-Fi on.
+6. Block GameNative's network access: [Keeping the game offline](#keeping-the-game-offline).
+7. Launch again and apply the [settings](#settings).
 
 ## Syncthing
 
