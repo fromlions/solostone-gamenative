@@ -71,3 +71,12 @@ Log: `SoloStone/SoloStone/reports/start.log`.
 | SoloStone - Saves (`solostone-saves`) | `saves`, Send & Receive, trash can 30 days | `saves`, Send & Receive, `.stignore` from `thor/saves.stignore` |
 
 The Thor keeps its own plugin, BepInEx config (UI mode, touch controls), cache and logs. Play on one device at a time.
+
+## Licence
+
+GNU AGPL version 3 or later ([LICENSE](LICENSE)). The patch modifies files from [SoloStone](https://github.com/KeyStarr/SoloStone),
+Copyright (C) 2026 SoloStone contributors, and keeps SoloStone's
+[additional permission](https://github.com/KeyStarr/SoloStone/blob/v0.7.0/LICENSE-ADDITIONAL-PERMISSION.md) for those files.
+The icon in `assets` is SoloStone's and is not covered by this licence grant.
+
+Unofficial; not affiliated with SoloStone, GameNative, AYN or Blizzard Entertainment.
