@@ -1,0 +1,5 @@
+// Files SoloStone writes and removes while it saves or restores a backup.
+*.lock
+*.tmp
+*-tmp
+/backups/restore-staging-*

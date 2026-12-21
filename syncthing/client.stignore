@@ -1,4 +1,4 @@
-// Thor-specific: patched plugin, own settings (UI mode), own logs.
+// Device-owned: the patched plugin, its own settings (UI mode, touch controls), logs and cache.
 /BepInEx/plugins/SoloStone.Plugin.dll
 /BepInEx/config
 /BepInEx/LogOutput.log
