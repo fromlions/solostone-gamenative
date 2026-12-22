@@ -1,1 +1,4 @@
+output/
 work/
+platform-tools/
+__pycache__/
