@@ -21,6 +21,7 @@ Optional parts: [Syncthing](docs/modules/syncthing.md) to sync the client and sa
 
 | SoloStone | .NET SDK | Client | Tested on |
 |---|---|---|---|
+| 0.8.1 | 10.0.402 | 37.2.0 | AYN Thor Max |
 | 0.8.0 | 10.0.402 | 37.2.0 | not yet |
 | 0.7.0 | 10.0.402 | 37.2.0 | AYN Thor Max |
 

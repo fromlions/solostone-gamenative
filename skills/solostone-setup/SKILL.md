@@ -10,11 +10,12 @@ The entry point: it holds the order of the phases and the setup card. Each phase
 ## Where you are running
 
 - **Claude Code** in a clone of this repository (command line, desktop app or editor; you can run shell commands):
-  run the tool yourself (`docs/install.md`, "Running the tool"; on Windows `py tools/gamenative.py <command>`, because
+  run the tool yourself (`docs/install.md`, "Running the tool"; on Windows `py tools/gamenative.py <command>`, or `python` where there is no `py`, because
   `python3` there is often the Microsoft Store stub). Ask the person before a command that writes to their device
   (`install`, `push-client`).
 - **A claude.ai chat** with this repository added from GitHub: you cannot run anything. The person runs every
-  command and taps every button; give them one at a time and ask what they see. If a file named here is missing from
+  command (how: `docs/install.md`, "Running the tool") and taps every button; give them one at a time and ask what
+  they see. If a file named here is missing from
   the chat, ask them to add the whole repository.
 - Paths in these skills are relative to the repository root.
 

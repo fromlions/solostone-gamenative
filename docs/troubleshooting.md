@@ -9,7 +9,7 @@ Logs, in `/storage/emulated/0/SoloStone/SoloStone`: `client/BepInEx/LogOutput.lo
 |---|---|---|
 | SoloStone quits during startup; `NETWORK CANARY CONNECTED` in `LogOutput.log` | The device was online | Check your [offline module](install.md#choose-your-modules): NetGuard on with GameNative blocked, or airplane mode / Wi-Fi off. Start again; SoloStone may ask you to choose your save |
 | The first launch quits like that | Expected: the first launch needs internet | Go offline, then launch again |
-| SoloStone refuses to start after you updated it | The device files belong to the previous release | Run `gamenative install` ([update](update.md)) |
+| SoloStone refuses to start after you updated it or copied the client again | The device files belong to the previous release | Run `gamenative install` ([update](update.md)) |
 | Nothing starts, and `LogOutput.log` was not written at the time of the launch (check its date) | GameNative cannot run the client | Check the [GameNative settings](gamenative.md#add-the-game), that `client/Hearthstone.exe` exists on the device, and that the first launch had internet. On a GPU other than Adreno, try another graphics driver |
 | Touch does nothing | Touchscreen mode is off | GameNative Quick Menu → Touchscreen Mode on ([settings](gamenative.md#settings)) |
 | The opponent thinks slowly | A CPU limit for GameNative | Remove per-app CPU profiles and underclocking |

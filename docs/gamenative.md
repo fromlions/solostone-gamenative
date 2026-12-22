@@ -2,7 +2,12 @@
 
 ## Add the game
 
-Add a custom game in GameNative. `gamenative settings` prints the same values.
+Add a custom game in GameNative; no Steam sign-in is needed (**Skip login**). `gamenative settings` prints the same values.
+
+Menu names as in GameNative 1.4.2:
+
+1. In the library, tap **+** at the top right → **Add Custom Game** → **OK**, and choose the folder.
+2. Open the game → gear icon → **Edit container**, fill in the values below, and save with the disk icon.
 
 | Setting | Value |
 |---|---|
@@ -12,6 +17,17 @@ Add a custom game in GameNative. `gamenative settings` prints the same values.
 | Environment variable | `WINEDLLOVERRIDES=winhttp=n,b` |
 | DX wrapper | DXVK |
 | Graphics driver | Turnip on Snapdragon (Adreno). Other GPUs: GameNative's default for your device (untested) |
+
+Where each one is in **Edit container**:
+
+| Setting | Tab and field |
+|---|---|
+| Executable | **General** → Executable Path, picked from the list, shown as `SoloStone/client/Hearthstone.exe` |
+| Launch arguments | **General** → Exec Arguments |
+| Environment variable | **Environment**, at the bottom: **+** |
+| DX wrapper | **Graphics**, near the bottom: DX Wrapper |
+| Graphics driver | **Graphics** → Graphics Driver `Wrapper`, Graphics Driver Version a Turnip driver |
+| Folder, to check | **Drives**: `A:` is the folder |
 
 Icon, optional: copy [`assets/solostone.png`](../assets/solostone.png) to `/storage/emulated/0/SoloStone` twice, as
 `steamgriddb_logo.png` (the icon) and as `cover.png` (the cover).
@@ -24,13 +40,14 @@ Launch it once **with internet**: a new container downloads Wine components. Sol
 
 ## Settings
 
-Set these once, after the first start that reaches SoloStone's menu.
+Set these once, after the first start that reaches SoloStone's menu. Turn Touchscreen Mode on as soon as the game is
+running, so that you can tap a save chooser.
 
 **GameNative**, Quick Menu (Back, or hold Start):
 
-- **Touchscreen Mode on. Required: without it, touch does not work in the game.**
-- Touch Gesture Settings → Hold mouse button while touching on.
-- Performance HUD → FPS limiter on, Target FPS 30.
+- **Controller tab: Touchscreen Mode on. Required: without it, touch does not work in the game.**
+- The gear next to it → Touch Gesture Settings → Hold Mouse Button While Touching on.
+- Performance HUD tab: FPS limiter on, Target FPS 30.
 
 <img src="../assets/fps-limiter.png" width="450" alt="GameNative FPS limiter at 30 FPS">
 

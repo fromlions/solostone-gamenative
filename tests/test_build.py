@@ -90,6 +90,7 @@ class Assess(unittest.TestCase):
         self.assertEqual(g.gpu_name("", "adreno"), "adreno")
         self.assertEqual(g.ram_size("MemTotal:       15729048 kB\nMemFree: 1 kB\n"), 16)
         self.assertEqual(g.ram_size("MemTotal:        7650000 kB\n"), 8)
+        self.assertEqual(g.ram_size("MemTotal:       15621188 kB\n"), 16)  # AYN Thor Max
         self.assertEqual(g.ram_size(""), 0)
 
 

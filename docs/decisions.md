@@ -2,6 +2,9 @@
 
 Each line: the date, what was decided, and the alternative it was chosen over. Newest first.
 
+- 2026-12-22: SoloStone 0.8.1 needs no patch change: the patch applies, and the launch grant, install.json, save
+  location and reference DLLs are as in 0.7.0. The AYN Thor Max passed the
+  [checklist](TESTING.md#device-checklist).
 - 2026-12-21: SoloStone 0.8.0 needs no patch change: the patch applies unchanged and nothing it touches, nor the
   build inputs, install.json or launch grant, changed since 0.7.0. It stays out of `tested_on` until a device passes
   the [checklist](TESTING.md#device-checklist).

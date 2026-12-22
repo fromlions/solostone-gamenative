@@ -3,11 +3,12 @@
 | | |
 |---|---|
 | Model | Thor Max |
-| Chip, graphics | Snapdragon 8 Gen 2 (SM8550), Adreno 740 |
+| Chip, graphics | Snapdragon 8 Gen 2 (SM8550, reported as QCS8550), Adreno 740 |
+| Android | 13 |
 | RAM | 16 GB |
 | Performance | About 30 FPS at Low quality, reasonably smooth |
 | GameNative | driver Turnip, DX wrapper DXVK |
-| Tested | SoloStone 0.7.0, client 37.2.0 |
+| Tested | SoloStone 0.8.1, client 37.2.0 |
 | Modules | Syncthing (client and saves), NetGuard |
 
 ## Differences from the guide

@@ -271,7 +271,10 @@ def gpu_name(surfaceflinger: str, fallback: str) -> str:
 def ram_size(meminfo: str) -> int:
     """RAM in GB as on the box: the kernel reports a little less than the installed size."""
     memory = re.search(r"MemTotal:\s*(\d+)", meminfo)
-    return -(-int(memory.group(1)) // (1 << 20)) if memory else 0
+    if not memory:
+        return 0
+    gb = -(-int(memory.group(1)) // (1 << 20))
+    return next((size for size in (2, 3, 4, 6, 8, 12, 16, 18, 24) if size >= gb), gb)
 
 
 # ------------------------------------------------------------------------------------------------------------ places
@@ -544,6 +547,9 @@ def build(args) -> tuple:
     env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     print("Building the plugin (a few minutes the first time)...")
     with open(log, "w", encoding="utf-8") as out:
+        used = subprocess.run([dotnet, "--version"], capture_output=True, text=True, env=env, cwd=str(source))
+        out.write(".NET SDK " + used.stdout.strip() + " (" + dotnet + ")\n")
+        out.flush()  # the build writes to the same file, after this line
         done = subprocess.run([
             dotnet, "build", str(source / "plugin" / "OfflineProbe.csproj"), "-c", "Debug", "-p:EngineSource=true",
             "-p:Installer=true", "-p:NuGetAudit=false", "--no-incremental", "--artifacts-path", str(artifacts),
@@ -720,6 +726,13 @@ def cmd_doctor(args) -> None:
             match = re.search(r'"releaseVersion":"([^"]+)"', on_device)
             row(True if match else None, "On the device", "SoloStone " + match.group(1) if match
                 else "no SoloStone in " + args.device_root)
+            expected = re.search(r'"pluginSha256"\s*:\s*"([0-9A-Fa-f]{64})"', on_device)
+            if expected:
+                found = adb(tool, device["serial"], "shell", "sha256sum " + args.device_root + "/client/" + PLUGIN,
+                            check=False)
+                same = found[:64].upper() == expected.group(1).upper()
+                row(same, "Plugin", "matches install.json" if same
+                    else "not the one install.json expects: run `install`")
     print("\n".join(rows))
 
 

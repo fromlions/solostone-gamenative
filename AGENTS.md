@@ -5,11 +5,10 @@ device through GameNative. The people it serves are mostly not technical and oft
 this repository added from GitHub. [README.md](README.md) says what is where; [docs/decisions.md](docs/decisions.md)
 holds every decision and what it was chosen over. This file holds the rules.
 
-## Open: verification before merge
+## Open: unverified parts
 
-`feature/general-android-guide` has not run on Windows, with adb or on a device yet. When the maintainer is testing,
-work through [docs/open-checks.md](docs/open-checks.md): tick what passes, fix what fails on the branch. That file,
-and this section, go away when the branch is merged.
+Parts of this repository have not run on Windows, with adb or on a device. When the maintainer is testing, work
+through [docs/open-checks.md](docs/open-checks.md): tick what passes, fix what fails on a branch.
 
 ## Helping someone install, update or fix SoloStone
 

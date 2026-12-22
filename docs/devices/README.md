@@ -6,7 +6,7 @@ that meets the [requirements](../requirements.md).
 
 | Device | Chip, RAM | Last tested |
 |---|---|---|
-| [AYN Thor Max](ayn-thor.md) | Snapdragon 8 Gen 2, 16 GB | SoloStone 0.7.0, client 37.2.0 |
+| [AYN Thor Max](ayn-thor.md) | Snapdragon 8 Gen 2, 16 GB | SoloStone 0.8.1, client 37.2.0 |
 
 ## Adding a device
 

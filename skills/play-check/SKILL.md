@@ -5,10 +5,11 @@ description: "Confirms SoloStone runs offline in GameNative, applies the GameNat
 
 # Check and finish
 
-1. Offline, start SoloStone from GameNative. "No connection to Steam": Continue Offline. A save chooser may appear
-   when they brought PC progress.
-2. Settings from `docs/gamenative.md` ("Settings"), **GameNative's Touchscreen Mode first**: without it they cannot
-   tap anything in the game. Then Hearthstone's options, then SoloStone's.
+1. Offline, start SoloStone from GameNative. "No connection to Steam": Continue Offline. Once the game is running,
+   turn on **GameNative's Touchscreen Mode first**: without it they cannot tap anything, including the save chooser
+   that may appear when they brought PC progress.
+2. Settings from `docs/gamenative.md` ("Settings"): the rest of GameNative's, then Hearthstone's options, then
+   SoloStone's.
 3. A short match, close the game, start it again: the save loads and the settings stay.
 
 Something fails: `troubleshoot`.

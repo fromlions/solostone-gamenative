@@ -19,7 +19,7 @@ The tool installs nothing; install these yourself. Claude can help if you ask it
 
 | Software | Needed for | Where to get it |
 |---|---|---|
-| Python 3.9 or newer | Running the tool | The installer from [python.org](https://www.python.org/downloads/); if it offers **Add python.exe to PATH**, tick it. Not the Microsoft Store version: it can hide the tool's files from adb and .NET |
+| Python 3.9 or newer | Running the tool | From [python.org](https://www.python.org/downloads/): the Python install manager, or an installer; if it offers **Add python.exe to PATH**, tick it. Not the Microsoft Store version: it can hide the tool's files from adb and .NET |
 | .NET SDK, the exact version in the [compatibility table](../README.md#compatibility) | Building the plugin | [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0): the SDK with that version number, installer for your system. Other .NET versions can stay installed |
 | Android SDK Platform-Tools (adb) | Reaching the device over USB; not needed to copy [by hand](modules/usb.md#by-hand) | [developer.android.com](https://developer.android.com/tools/releases/platform-tools): extract the ZIP into this repository's folder, so it holds a `platform-tools` folder |
 | This repository | Everything | On GitHub, **Code → Download ZIP**, then extract it. Or `git clone` |

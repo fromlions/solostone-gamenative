@@ -5,7 +5,12 @@ description: "Walks a person through moving their GameNative SoloStone to a new 
 
 # Update SoloStone
 
-`docs/update.md` holds the steps. Ask for their setup card first; without one, ask which modules they use.
+`docs/update.md` holds the steps. Where you are running and how to talk: `skills/solostone-setup/SKILL.md`, which
+also holds the setup card.
+
+- **Find out where they are first.** In Claude Code run `doctor`; in a chat ask for their setup card, or which
+  modules they use. PC already updated: do not ask for a PC backup after the fact; back up the device's `saves`, keep
+  SoloStone closed on the device, and continue at the build.
 
 - **Before anything:** look the new release up in `releases.json`. Not listed: tell them it may not work yet and let
   them choose to wait. The PC update cannot be undone without a save backup.

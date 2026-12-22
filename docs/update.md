@@ -3,6 +3,9 @@
 When SoloStone has a new release. Build first: if the patch does not fit the new release, you stop there and the
 device keeps playing the release it has.
 
+**Already updated the PC?** Don't start SoloStone on the device yet: with Syncthing, the new client has probably
+reached it. Back up the device's saves (step 3), then continue at step 6.
+
 1. **Check the release** in the [compatibility table](../README.md#compatibility). A release that is not listed may not
    work yet.
 2. **Close the game on the device.** With Syncthing saves, wait until SoloStone - Saves is up to date on both sides.
